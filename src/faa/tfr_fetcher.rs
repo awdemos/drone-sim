@@ -43,7 +43,13 @@ pub fn update_tfrs(
 
 fn fetch_tfrs_blocking() -> anyhow::Result<Vec<AirspaceZone>> {
     let url = "https://tfr.faa.gov/tfr2/list.html";
-    let response = reqwest::blocking::get(url)?;
+    // This runs on the main Bevy thread every 5 minutes: bound the wait so a
+    // slow or hung FAA endpoint cannot stall rendering/physics (same 15s
+    // timeout the tile downloaders use).
+    let client = reqwest::blocking::Client::builder()
+        .timeout(std::time::Duration::from_secs(15))
+        .build()?;
+    let response = client.get(url).send()?;
     let text = response.text()?;
 
     let mut zones = Vec::new();
