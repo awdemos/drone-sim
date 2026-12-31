@@ -1,5 +1,7 @@
 # drone-sim
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 A 3D drone flight simulator written in Rust with Bevy, built around real-world GPS coordinates and optional large language model (LLM) pilots. It records simulation events and LLM reasoning to JSON so runs can be evaluated afterwards.
 
 ## What it does
